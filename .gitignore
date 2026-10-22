@@ -1,0 +1,7 @@
+# API 密钥文件，不要提交
+deepseek_api_key.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
