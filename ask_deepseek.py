@@ -17,7 +17,7 @@ def main() -> None:
     try:
         resp = client.chat.completions.create(
             model="deepseek-flash",
-            messages=[{"role": "user", "content": "你是谁"}],
+            messages=[{"role": "user", "content": "你支持多模态么"}],
         )
     except APIError as e:
         raise SystemExit(f"调用 DeepSeek 失败：{e}")
