@@ -20,7 +20,7 @@ from typing import TypedDict
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 
-KEY_FILE = Path(__file__).parent / "deepseek_api_key.txt"
+KEY_FILE = Path(__file__).parent.parent / "deepseek_api_key.txt"  # 密钥在上一级目录(agents/)
 MODEL = "deepseek-flash"
 MAX_ROUNDS = 3  # 最多写几稿，防止审稿一直不通过导致死循环
 DEFAULT_TOPIC = "程序员的周末"

@@ -33,8 +33,8 @@ from agents import (
 )
 from openai import APIError, AsyncOpenAI
 
-# 密钥单独存放在同目录的文件里，该文件已加入 .gitignore
-KEY_FILE = Path(__file__).parent / "deepseek_api_key.txt"
+# 密钥单独存放在上一级目录(agents/)的文件里，该文件已加入 .gitignore
+KEY_FILE = Path(__file__).parent.parent / "deepseek_api_key.txt"
 MODEL = "deepseek-flash"
 # 非思考模式，tool calling 流程更简单；调度 agent 禁止并行调用，因为所有运算共享同一个“当前数”
 SETTINGS = ModelSettings(extra_body={"thinking": {"type": "disabled"}}, parallel_tool_calls=False)

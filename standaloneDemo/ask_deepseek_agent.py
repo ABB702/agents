@@ -8,8 +8,8 @@ from pathlib import Path
 from agents import Agent, OpenAIChatCompletionsModel, Runner, set_tracing_disabled
 from openai import APIError, AsyncOpenAI
 
-# 密钥单独存放在同目录的文件里，该文件已加入 .gitignore
-KEY_FILE = Path(__file__).parent / "deepseek_api_key.txt"
+# 密钥单独存放在上一级目录(agents/)的文件里，该文件已加入 .gitignore
+KEY_FILE = Path(__file__).parent.parent / "deepseek_api_key.txt"
 MODEL = "deepseek-flash"
 
 # 默认会把 trace 上传到 OpenAI，需要 OpenAI 的密钥；这里只用 DeepSeek，所以关闭

@@ -7,10 +7,11 @@ import re
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# 路径:均相对本文件所在位置计算,与入口脚本同目录(agents 目录)
+# 路径:均相对本文件所在位置计算
 # ---------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "code_generation_kb.db"  # 知识库 SQLite 文件
+PACKAGE_DIR = Path(__file__).resolve().parent  # codegen 目录
+ROOT = PACKAGE_DIR.parent  # agents 目录,仅用于定位与 standaloneDemo 共用的密钥文件
+DB_PATH = PACKAGE_DIR / "code_generation_kb.db"  # 知识库 SQLite 文件,放在 codegen 目录内
 KEY_FILE = ROOT / "deepseek_api_key.txt"  # LLM 密钥文件(仅定义路径,不在此读取)
 
 # ---------------------------------------------------------------------------

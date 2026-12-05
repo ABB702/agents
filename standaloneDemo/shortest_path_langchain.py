@@ -34,7 +34,7 @@ from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-KEY_FILE = Path(__file__).parent / "deepseek_api_key.txt"
+KEY_FILE = Path(__file__).parent.parent / "deepseek_api_key.txt"  # 密钥在上一级目录(agents/)
 MODEL = "deepseek-flash"
 MAX_TURNS = 100  # 调度 agent 的最大模型调用次数
 WORKER_MAX_TURNS = 2  # 算子 agent 只需 调用工具 + 回复 两轮

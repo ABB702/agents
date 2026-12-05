@@ -3,8 +3,8 @@ from pathlib import Path
 
 from openai import APIError, OpenAI
 
-# 密钥单独存放在同目录的文件里，该文件已加入 .gitignore
-KEY_FILE = Path(__file__).parent / "deepseek_api_key.txt"
+# 密钥单独存放在上一级目录(agents/)的文件里，该文件已加入 .gitignore
+KEY_FILE = Path(__file__).parent.parent / "deepseek_api_key.txt"
 
 
 def main() -> None:

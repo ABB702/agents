@@ -4,8 +4,9 @@
 LangSmith 的 Python 官方文档片段,由 LLM 生成代码,经过静态检查与 LLM 审核(不通过时带
 审核意见返工,最多 2 次),再用 ruff 格式化,最后用 rich 高亮输出到终端,可选保存到文件。
 
-运行方式(在本文件所在目录下,使用项目虚拟环境):
-    python -X utf8 code_generation_assistant.py "需求" -o out.py
+运行方式(使用项目虚拟环境,下面两种等价,与当前工作目录无关):
+    python -X utf8 codegen/code_generation_assistant.py "需求" -o out.py
+    python -X utf8 -m codegen.code_generation_assistant "需求" -o out.py   # 需在 agents 目录下
 
 常用参数:
     requirement        需求文本(可选;缺省时在终端提示输入一次)
@@ -33,7 +34,12 @@ from rich.progress import (
     TimeElapsedColumn,
 )
 
-# 从本文件所在目录运行时,sys.path[0] 即该目录,可直接导入 codegen 包
+# 直接运行本文件(python path/to/code_generation_assistant.py)时,sys.path[0] 是 codegen 目录本身,
+# 找不到 codegen 包;这里把它换成上一级 agents 目录(替换而不是追加,避免 codegen 内的
+# config.py、models.py 等同名模块遮蔽其他库)。以 -m 方式运行时 __package__ 非空,不会执行。
+if not __package__:
+    sys.path[0] = str(Path(__file__).resolve().parent.parent)
+
 from codegen.config import DB_PATH, DEFAULT_TOP_K
 from codegen.graph import build_graph
 from codegen.kb_builder import build_knowledge_base
@@ -64,7 +70,7 @@ def _positive_int(value: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     """构造命令行参数解析器。"""
     parser = argparse.ArgumentParser(
-        prog="code_generation_assistant.py",
+        prog="python -m codegen.code_generation_assistant",
         description=(
             "根据自然语言需求和 LangChain / LangGraph / LangSmith 的 Python 官方文档,"
             "生成经过静态检查与审核的 Python 代码。"
