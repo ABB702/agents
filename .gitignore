@@ -1,0 +1,13 @@
+# API 密钥文件，不要提交
+deepseek_api_key.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+# 代码生成助手知识库(运行后生成)及其 SQLite 附属文件、构建临时库
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.tmp
